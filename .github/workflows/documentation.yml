@@ -49,7 +49,7 @@ jobs:
             cmake libboost-dev libboost-test-dev \
             qtbase5-dev libqt5svg5-dev libqwt-qt5-dev \
             python3-dev python-gi-dev python3-setuptools \
-            asciidoctor ruby-asciidoctor-pdf coderay
+            asciidoctor asciidoctor-pdf coderay
 
       - name: Checkout smuview
         uses: actions/checkout@v7
