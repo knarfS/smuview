@@ -315,7 +315,7 @@ py::object UiProxy::ui_show_int_input_dialog(const string &title,
 	return py::cast(qvar.toInt());
 }
 
-void UiProxy::init_wait_for_tab_added(string &id, int timeout)
+void UiProxy::init_wait_for_tab_added(string &id)
 {
 	event_loop_finished_conn_ =
 		connect(ui_helper_.get(), &UiHelper::tab_added, this,
@@ -323,16 +323,9 @@ void UiProxy::init_wait_for_tab_added(string &id, int timeout)
 				id = tab_id;
 				event_loop_.quit();
 			});
-
-	if (timeout > 0) {
-		timer_.setSingleShot(true);
-		timer_conn_ = connect(&timer_, &QTimer::timeout,
-			&event_loop_, &QEventLoop::quit);
-		timer_.start(timeout);
-	}
 }
 
-void UiProxy::init_wait_for_view_added(string &id, int timeout)
+void UiProxy::init_wait_for_view_added(string &id)
 {
 	event_loop_finished_conn_ =
 		connect(ui_helper_.get(), &UiHelper::view_added, this,
@@ -340,16 +333,9 @@ void UiProxy::init_wait_for_view_added(string &id, int timeout)
 				id = view_id;
 				event_loop_.quit();
 			});
-
-	if (timeout > 0) {
-		timer_.setSingleShot(true);
-		timer_conn_ = connect(&timer_, &QTimer::timeout,
-			&event_loop_, &QEventLoop::quit);
-		timer_.start(timeout);
-	}
 }
 
-void UiProxy::init_wait_for_views_added(vector<string> &ids, int timeout)
+void UiProxy::init_wait_for_views_added(vector<string> &ids)
 {
 	event_loop_finished_conn_ =
 		connect(ui_helper_.get(), &UiHelper::views_added, this,
@@ -357,16 +343,9 @@ void UiProxy::init_wait_for_views_added(vector<string> &ids, int timeout)
 				ids = view_ids;
 				event_loop_.quit();
 			});
-
-	if (timeout > 0) {
-		timer_.setSingleShot(true);
-		timer_conn_ = connect(&timer_, &QTimer::timeout,
-			&event_loop_, &QEventLoop::quit);
-		timer_.start(timeout);
-	}
 }
 
-void UiProxy::init_wait_for_curve_added(string &id, int timeout)
+void UiProxy::init_wait_for_curve_added(string &id)
 {
 	event_loop_finished_conn_ =
 		connect(ui_helper_.get(), &UiHelper::curve_added, this,
@@ -374,16 +353,9 @@ void UiProxy::init_wait_for_curve_added(string &id, int timeout)
 				id = curve_id;
 				event_loop_.quit();
 			});
-
-	if (timeout > 0) {
-		timer_.setSingleShot(true);
-		timer_conn_ = connect(&timer_, &QTimer::timeout,
-			&event_loop_, &QEventLoop::quit);
-		timer_.start(timeout);
-	}
 }
 
-void UiProxy::init_wait_for_message_box(bool &ok, int timeout)
+void UiProxy::init_wait_for_message_box(bool &ok)
 {
 	event_loop_finished_conn_ =
 		connect(ui_helper_.get(), &UiHelper::message_box_finished, this,
@@ -397,16 +369,9 @@ void UiProxy::init_wait_for_message_box(bool &ok, int timeout)
 				ok = false;;
 				event_loop_.quit();
 			});
-
-	if (timeout > 0) {
-		timer_.setSingleShot(true);
-		timer_conn_ = connect(&timer_, &QTimer::timeout,
-			&event_loop_, &QEventLoop::quit);
-		timer_.start(timeout);
-	}
 }
 
-void UiProxy::init_wait_for_input_dialog(bool &ok, QVariant &qvar, int timeout)
+void UiProxy::init_wait_for_input_dialog(bool &ok, QVariant &qvar)
 {
 	event_loop_finished_conn_ =
 		connect(ui_helper_.get(), &UiHelper::input_dialog_finished, this,
@@ -421,13 +386,6 @@ void UiProxy::init_wait_for_input_dialog(bool &ok, QVariant &qvar, int timeout)
 				ok = false;;
 				event_loop_.quit();
 			});
-
-	if (timeout > 0) {
-		timer_.setSingleShot(true);
-		timer_conn_ = connect(&timer_, &QTimer::timeout,
-			&event_loop_, &QEventLoop::quit);
-		timer_.start(timeout);
-	}
 }
 
 void UiProxy::finish_wait_for_signal()
@@ -436,8 +394,6 @@ void UiProxy::finish_wait_for_signal()
 		disconnect(event_loop_finished_conn_);
 	if (event_loop_canceled_conn_)
 		disconnect(event_loop_canceled_conn_);
-	if (timer_conn_)
-		disconnect(timer_conn_);
 }
 
 } // namespace python
