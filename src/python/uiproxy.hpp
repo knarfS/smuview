@@ -120,21 +120,19 @@ public:
 		const string &label, int value, int step, int min, int max);
 
 private:
-	void init_wait_for_tab_added(string &id, int timeout = 1000);
-	void init_wait_for_view_added(string &id, int timeout = 1000);
-	void init_wait_for_views_added(vector<string> &ids, int timeout = 1000);
-	void init_wait_for_curve_added(string &id, int timeout = 1000);
-	void init_wait_for_message_box(bool &ok, int timeout = 0);
-	void init_wait_for_input_dialog(bool &ok, QVariant &qvar, int timeout = 0);
+	void init_wait_for_tab_added(string &id);
+	void init_wait_for_view_added(string &id);
+	void init_wait_for_views_added(vector<string> &ids);
+	void init_wait_for_curve_added(string &id);
+	void init_wait_for_message_box(bool &ok);
+	void init_wait_for_input_dialog(bool &ok, QVariant &qvar);
 	void finish_wait_for_signal();
 
 	Session &session_;
 	shared_ptr<UiHelper> ui_helper_;
 	QEventLoop event_loop_;
-	QTimer timer_;
 	QMetaObject::Connection event_loop_finished_conn_;
 	QMetaObject::Connection event_loop_canceled_conn_;
-	QMetaObject::Connection timer_conn_;
 
 Q_SIGNALS:
 	void add_device_tab(shared_ptr<sv::devices::BaseDevice> device);
