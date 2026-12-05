@@ -122,7 +122,9 @@ void Curve::set_name(const QString &custom_name)
 		has_custom_name_ = false;
 		name_ = curve_data_->name();
 	}
+
 	plot_curve_->setTitle(name_);
+	Q_EMIT name_changed();
 }
 
 QString Curve::name() const

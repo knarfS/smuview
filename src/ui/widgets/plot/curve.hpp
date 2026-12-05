@@ -106,6 +106,9 @@ private:
 Q_SIGNALS:
 	void replot();
 
+Q_SIGNALS:
+	void name_changed();
+
 };
 
 } // namespace plot

@@ -150,13 +150,20 @@ void BasePlotView::update_add_marker_menu()
 	}
 
 	// One "add marker" action for each curve
-	for (const auto &curve : plot_->curve_map()) {
+	for (const auto &[_, curve] : plot_->curve_map()) {
 		QAction *action = new QAction(this);
-		action->setText(curve.second->name());
-		action->setData(QVariant::fromValue(curve.second));
+		action->setText(curve->name());
+		action->setData(QVariant::fromValue(curve));
 		connect(action, &QAction::triggered,
 			this, &BasePlotView::on_action_add_marker_triggered);
 		add_marker_menu_->addAction(action);
+
+		// When the name of a curve is changed, we also need to rebuild
+		// the marker menu.
+		// Connecting the signal here is not nice but easy.
+		connect(curve, &widgets::plot::Curve::name_changed,
+			this, &BasePlotView::update_add_marker_menu,
+			Qt::UniqueConnection);
 	}
 }
 
