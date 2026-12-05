@@ -25,8 +25,6 @@
 #include "quantityflagslist.hpp"
 #include "src/data/datautil.hpp"
 
-Q_DECLARE_METATYPE(sv::data::QuantityFlag)
-
 namespace sv {
 namespace ui {
 namespace data {

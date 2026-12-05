@@ -48,8 +48,6 @@ using std::shared_ptr;
 using std::static_pointer_cast;
 using sv::devices::ConfigKey;
 
-Q_DECLARE_METATYPE(sv::data::measured_quantity_t)
-
 namespace sv {
 namespace ui {
 namespace views {

@@ -28,6 +28,7 @@
 
 #include <libsigrokcxx/libsigrokcxx.hpp>
 
+#include <QObject>
 #include <QString>
 
 #include "src/data/dataenums.hpp"
@@ -46,8 +47,8 @@ namespace sv {
 namespace data {
 
 /**
- * The default value for the total digits used for incomming analog data
- * and for formating values in views, etc.
+ * The default value for the total digits used for incoming analog data
+ * and for formatting values in views, etc.
  */
 const int DefaultTotalDigits = 6;
 
@@ -66,8 +67,8 @@ const int DefaultDecimalPlaces = 2;
 typedef pair<Quantity, set<QuantityFlag>> measured_quantity_t;
 typedef pair<double, double> double_range_t;
 /**
- * Normaly <int64_t, uint64_t> should be used, but <uint64_t, uint64_t>
- * is transfered in the config keys.
+ * Normally <int64_t, uint64_t> should be used, but <uint64_t, uint64_t>
+ * is transferred in the config keys.
  * TODO: Fix in libsigrok
  */
 typedef pair<uint64_t, uint64_t> rational_t;
@@ -337,7 +338,7 @@ QString format_quantity_flags(const set<QuantityFlag> &quantity_flags,
  *
  * @param measured_quantity The measured_quantity.
  *
- * @return The formated measured_quantity.
+ * @return The formatted measured_quantity.
  */
 QString format_measured_quantity(const measured_quantity_t &measured_quantity);
 
@@ -382,5 +383,10 @@ set<data::Unit> get_units_from_quantity(data::Quantity quantity);
 } // namespace datautil
 } // namespace data
 } // namespace sv
+
+Q_DECLARE_METATYPE(sv::data::measured_quantity_t)
+Q_DECLARE_METATYPE(sv::data::double_range_t)
+Q_DECLARE_METATYPE(sv::data::rational_t)
+//Q_DECLARE_METATYPE(sv::data::uint64_range_t) // TODO: Same data type as rational_t
 
 #endif // DATA_DATAUTIL_HPP

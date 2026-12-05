@@ -37,8 +37,6 @@
 using std::set;
 using std::vector;
 
-Q_DECLARE_METATYPE(sv::data::measured_quantity_t)
-
 namespace sv {
 namespace data {
 namespace properties {

@@ -24,8 +24,6 @@
 #include "unitcombobox.hpp"
 #include "src/data/datautil.hpp"
 
-Q_DECLARE_METATYPE(sv::data::Unit)
-
 namespace sv {
 namespace ui {
 namespace data {

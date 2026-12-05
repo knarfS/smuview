@@ -23,8 +23,6 @@
 #include "quantitycombobox.hpp"
 #include "src/data/datautil.hpp"
 
-Q_DECLARE_METATYPE(sv::data::Quantity)
-
 namespace sv {
 namespace ui {
 namespace data {

@@ -1,7 +1,7 @@
 /*
  * This file is part of the SmuView project.
  *
- * Copyright (C) 2018-2021 Frank Stettner <frank-stettner@gmx.net>
+ * Copyright (C) 2018-2026 Frank Stettner <frank-stettner@gmx.net>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,22 +18,18 @@
  */
 
 #include <stdexcept>
-#include <vector>
 
 #include <QDebug>
 #include <QString>
 #include <QVariant>
 
 #include "measuredquantitycombobox.hpp"
-#include "src/util.hpp"
 #include "src/data/datautil.hpp"
 #include "src/data/properties/baseproperty.hpp"
 #include "src/data/properties/measuredquantityproperty.hpp"
 #include "src/devices/configurable.hpp"
 
 using std::dynamic_pointer_cast;
-
-Q_DECLARE_METATYPE(sv::data::measured_quantity_t)
 
 namespace sv {
 namespace ui {

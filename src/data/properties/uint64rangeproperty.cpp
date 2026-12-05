@@ -36,8 +36,6 @@ using std::make_pair;
 using std::string;
 using std::vector;
 
-Q_DECLARE_METATYPE(sv::data::uint64_range_t)
-
 namespace sv {
 namespace data {
 namespace properties {

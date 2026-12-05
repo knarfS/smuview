@@ -290,6 +290,7 @@ set(smuview_SOURCES
 
 	src/python/bindings.cpp
 	src/python/bindingsenums.cpp
+	src/python/bindingsutil.cpp
 	src/python/pystreambuf.cpp
 	src/python/pystreamredirect.hpp
 	src/python/smuscriptrunner.cpp

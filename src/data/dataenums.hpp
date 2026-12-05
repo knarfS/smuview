@@ -20,6 +20,8 @@
 #ifndef DATA_DATAENUMS_HPP
 #define DATA_DATAENUMS_HPP
 
+#include <QObject>
+
 namespace sv {
 namespace data {
 
@@ -214,5 +216,9 @@ enum class Unit
 
 } // namespace data
 } // namespace sv
+
+Q_DECLARE_METATYPE(sv::data::Quantity)
+Q_DECLARE_METATYPE(sv::data::QuantityFlag)
+Q_DECLARE_METATYPE(sv::data::Unit)
 
 #endif // DATA_DATAENUMS_HPP

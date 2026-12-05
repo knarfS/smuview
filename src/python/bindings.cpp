@@ -19,32 +19,39 @@
 
 #include <limits>
 #include <memory>
-#include <set>
 #include <string>
 #include <pybind11/embed.h>
+#include <pybind11/pytypes.h>
 #include <pybind11/stl.h>
+#include <pybind11/detail/common.h>
 
 #include "bindings.hpp"
 #include "src/config.h"
-#include "src/devices/configinterface.hpp"
-#include "src/devices/deviceenums.hpp"
+#include "src/devices/deviceutil.hpp"
+#include "src/python/bindingsutil.hpp"
 #include "src/session.hpp"
 #include "src/channels/basechannel.hpp"
 #include "src/channels/hardwarechannel.hpp"
 #include "src/channels/userchannel.hpp"
-#include "src/data/analogbasesignal.hpp"
 #include "src/data/analogsamplesignal.hpp"
 #include "src/data/analogtimesignal.hpp"
 #include "src/data/basesignal.hpp"
+#include "src/data/properties/boolproperty.hpp"
+#include "src/data/properties/doubleproperty.hpp"
+#include "src/data/properties/int32property.hpp"
+#include "src/data/properties/measuredquantityproperty.hpp"
+#include "src/data/properties/stringproperty.hpp"
+#include "src/data/properties/uint64property.hpp"
 #include "src/devices/basedevice.hpp"
+#include "src/devices/configinterface.hpp"
 #include "src/devices/configurable.hpp"
+#include "src/devices/deviceenums.hpp"
+#include "src/devices/deviceutil.hpp"
 #include "src/devices/hardwaredevice.hpp"
 #include "src/devices/userdevice.hpp"
 #include "src/python/bindingsenums.hpp"
 #include "src/python/pystreambuf.hpp"
 #include "src/python/uiproxy.hpp"
-
-using std::set;
 
 using namespace pybind11::literals; // for the ""_a
 namespace py = pybind11;
@@ -380,77 +387,35 @@ void init_Configurable(py::module &module)
 		"str\n"
 		"    The name of the configurable.");
 	py_configurable.def("set_config",
-		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, bool value) {
-			self.config_interface()->set_config(config_key, value);
+		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, py::object value) {
+			sv::python::bindingsutil::configurable_set_config(self, config_key, value);
 		},
 		py::arg("config_key"), py::arg("value"),
-		"Set a boolean value to the given config key.\n\n"
+		"Set a value to the given config key.\n\n"
+		"The accepted type of `value` depends on the data type of the config key:\n\n"
+		"==========================  =====================================\n"
+		"Data type of the key        Accepted `value`\n"
+		"==========================  =====================================\n"
+		"bool                        `bool` (not `0` or `1`)\n"
+		"32 bit signed integer       `int` in the range of int32\n"
+		"32 bit unsigned integer     `int` >= 0\n"
+		"64 bit unsigned integer     `int` >= 0\n"
+		"floating point              `float` or `int`\n"
+		"string                      `str`\n"
+		"measured quantity           `tuple[Quantity, set[QuantityFlag]]`\n"
+		"64 bit unsigned int range   `tuple[int, int]`\n"
+		"floating point range        `tuple[float, float]`\n"
+		"==========================  =====================================\n\n"
 		"Parameters\n"
 		"----------\n"
 		"config_key : ConfigKey\n"
 		"    The `ConfigKey` to set.\n"
-		"value : bool\n"
-		"    The bool value to set.");
-	py_configurable.def("set_config",
-		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, int32_t value) {
-			self.config_interface()->set_config(config_key, value);
-		},
-		py::arg("config_key"), py::arg("value"),
-		"Set an integer value to the given config key.\n\n"
-		"Parameters\n"
-		"----------\n"
-		"config_key : ConfigKey\n"
-		"    The `ConfigKey` to set.\n"
-		"value : int\n"
-		"    The int value to set.");
-	py_configurable.def("set_config",
-		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, uint64_t value) {
-			self.config_interface()->set_config(config_key, value);
-		},
-		py::arg("config_key"), py::arg("value"),
-		"Set an unsigned integer value to the given config key.\n\n"
-		"Parameters\n"
-		"----------\n"
-		"config_key : ConfigKey\n"
-		"    The `ConfigKey` to set.\n"
-		"value : int\n"
-		"    The (unsigned) int value to set.");
-	py_configurable.def("set_config",
-		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, double value) {
-			self.config_interface()->set_config(config_key, value);
-		},
-		py::arg("config_key"), py::arg("value"),
-		"Set a double value to the given config key.\n\n"
-		"Parameters\n"
-		"----------\n"
-		"config_key : ConfigKey\n"
-		"    The `ConfigKey` to set.\n"
-		"value : float\n"
-		"    The float value to set.");
-	py_configurable.def("set_config",
-		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, std::string value) {
-			self.config_interface()->set_config(config_key, value);
-		},
-		py::arg("config_key"), py::arg("value"),
-		"Set a string value to the given config key.\n\n"
-		"Parameters\n"
-		"----------\n"
-		"config_key : ConfigKey\n"
-		"    The `ConfigKey` to set.\n"
-		"value : str\n"
-		"    The string value to set.");
-	py_configurable.def("set_config",
-		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, sv::data::measured_quantity_t value) {
-			self.config_interface()->set_measured_quantity_config(config_key, value);
-		},
-		py::arg("config_key"), py::arg("value"),
-		"Set a measured quantity value to the given config key.\n\n"
-		"Parameters\n"
-		"----------\n"
-		"config_key : ConfigKey\n"
-		"    The `ConfigKey` to set.\n"
-		"value : tuple[Quantity, set[QuantityFlag]]\n"
-		"    The measured quantity value to set.");
+		"value : bool | int | float | str | tuple[Quantity, set[QuantityFlag]] | tuple[int, int] | tuple[float, float]\n"
+		"    The value to set.\n\n"
+		"Raises\n"
+		"------\n"
+		"TypeError\n"
+		"    If the provided `value` has not type of `config_key`.");
 	py_configurable.def("get_bool_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key) {
 			bool value;
