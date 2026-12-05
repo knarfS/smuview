@@ -166,6 +166,8 @@ void BasePlotView::connect_signals()
 		this, &BasePlotView::update_add_marker_menu);
 	connect(plot_, &ui::widgets::plot::Plot::curve_removed,
 		this, &BasePlotView::update_add_marker_menu);
+	connect(this, &BasePlotView::curves_changed,
+		this, &BasePlotView::update_add_marker_menu);
 }
 
 
@@ -175,6 +177,7 @@ bool BasePlotView::set_curve_name(const string &curve_id, const QString &name)
 		return false;
 
 	plot_->curve_map()[curve_id]->set_name(name);
+	Q_EMIT curves_changed();
 	return true;
 }
 
@@ -185,6 +188,7 @@ bool BasePlotView::set_curve_color(const string &curve_id, const QColor &color)
 		return false;
 
 	plot_->curve_map()[curve_id]->set_color(color);
+	Q_EMIT curves_changed();
 	return true;
 }
 

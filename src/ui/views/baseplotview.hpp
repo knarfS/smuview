@@ -114,6 +114,9 @@ private Q_SLOTS:
 	void on_action_save_triggered();
 	void on_action_config_plot_triggered();
 
+Q_SIGNALS:
+	void curves_changed();
+
 };
 
 } // namespace views
