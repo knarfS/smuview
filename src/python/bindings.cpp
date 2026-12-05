@@ -242,6 +242,24 @@ void init_Channel(py::module &module)
 		"-------\n"
 		"BaseSignal\n"
 		"    The new signal object.");
+	py_base_channel.def("get_signal", &sv::channels::BaseChannel::get_signal,
+		py::arg("quantity"), py::arg("quantity_flags"), py::arg("unit"),
+		py::arg("custom_name") = "",
+		"Get an existing signal of the channel.\n\n"
+		"Parameters\n"
+		"----------\n"
+		"quantity : Quantity\n"
+		"    The `Quantity` of the existing signal.\n"
+		"quantity_flags : set[QuantityFlag]\n"
+		"    The `QuantityFlag`s of the existing signal.\n"
+		"unit : Unit\n"
+		"    The `Unit` of the existing signal.\n"
+		"custom_name: str\n"
+		"    The custom name of the existing signal. If empty (default), the name will not be used to select the signal.\n\n"
+		"Returns\n"
+		"-------\n"
+		"BaseSignal or None\n"
+		"    The existing signals object or `None` if no matching signal was found.");
 	py_base_channel.def("current_signal", &sv::channels::BaseChannel::current_signal,
 		"Return the currently active signal of the channel.\n\n"
 		"Returns\n"
