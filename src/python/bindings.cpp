@@ -19,15 +19,12 @@
 
 #include <limits>
 #include <memory>
-#include <set>
 #include <string>
 #include <pybind11/embed.h>
 #include <pybind11/stl.h>
 
 #include "bindings.hpp"
 #include "src/config.h"
-#include "src/devices/configinterface.hpp"
-#include "src/devices/deviceenums.hpp"
 #include "src/session.hpp"
 #include "src/channels/basechannel.hpp"
 #include "src/channels/hardwarechannel.hpp"
@@ -36,18 +33,26 @@
 #include "src/data/analogsamplesignal.hpp"
 #include "src/data/analogtimesignal.hpp"
 #include "src/data/basesignal.hpp"
+#include "src/data/properties/boolproperty.hpp"
+#include "src/data/properties/doubleproperty.hpp"
+#include "src/data/properties/int32property.hpp"
+#include "src/data/properties/measuredquantityproperty.hpp"
+#include "src/data/properties/stringproperty.hpp"
+#include "src/data/properties/uint64property.hpp"
 #include "src/devices/basedevice.hpp"
+#include "src/devices/configinterface.hpp"
 #include "src/devices/configurable.hpp"
+#include "src/devices/deviceenums.hpp"
 #include "src/devices/hardwaredevice.hpp"
 #include "src/devices/userdevice.hpp"
 #include "src/python/bindingsenums.hpp"
 #include "src/python/pystreambuf.hpp"
 #include "src/python/uiproxy.hpp"
 
-using std::set;
-
 using namespace pybind11::literals; // for the ""_a
 namespace py = pybind11;
+
+Q_DECLARE_METATYPE(sv::data::measured_quantity_t)
 
 /*
  * NOTE: The documentation for the smuview module is optimized for pdoc3!
@@ -381,7 +386,10 @@ void init_Configurable(py::module &module)
 		"    The name of the configurable.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, bool value) {
-			self.config_interface()->set_config(config_key, value);
+			const auto &property = std::dynamic_pointer_cast<sv::data::properties::BoolProperty>(self.get_property(config_key));
+			if (property != nullptr)
+				property->change_value(QVariant(value));
+			// TODO: throw when cast failed
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a boolean value to the given config key.\n\n"
@@ -393,7 +401,10 @@ void init_Configurable(py::module &module)
 		"    The bool value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, int32_t value) {
-			self.config_interface()->set_config(config_key, value);
+			const auto &property = std::dynamic_pointer_cast<sv::data::properties::Int32Property>(self.get_property(config_key));
+			if (property != nullptr)
+				property->change_value(QVariant(value));
+			// TODO: throw when cast failed
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set an integer value to the given config key.\n\n"
@@ -405,7 +416,10 @@ void init_Configurable(py::module &module)
 		"    The int value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, uint64_t value) {
-			self.config_interface()->set_config(config_key, value);
+			const auto &property = std::dynamic_pointer_cast<sv::data::properties::UInt64Property>(self.get_property(config_key));
+			if (property != nullptr)
+				property->change_value(QVariant((qulonglong)value));
+			// TODO: throw when cast failed
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set an unsigned integer value to the given config key.\n\n"
@@ -417,7 +431,10 @@ void init_Configurable(py::module &module)
 		"    The (unsigned) int value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, double value) {
-			self.config_interface()->set_config(config_key, value);
+			const auto &property = std::dynamic_pointer_cast<sv::data::properties::DoubleProperty>(self.get_property(config_key));
+			if (property != nullptr)
+				property->change_value(QVariant(value));
+			// TODO: throw when cast failed
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a double value to the given config key.\n\n"
@@ -429,7 +446,10 @@ void init_Configurable(py::module &module)
 		"    The float value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, std::string value) {
-			self.config_interface()->set_config(config_key, value);
+			const auto &property = std::dynamic_pointer_cast<sv::data::properties::StringProperty>(self.get_property(config_key));
+			if (property != nullptr)
+				property->change_value(QVariant(QString::fromStdString(value)));
+			// TODO: throw when cast failed
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a string value to the given config key.\n\n"
@@ -441,7 +461,10 @@ void init_Configurable(py::module &module)
 		"    The string value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, sv::data::measured_quantity_t value) {
-			self.config_interface()->set_measured_quantity_config(config_key, value);
+			const auto &property = std::dynamic_pointer_cast<sv::data::properties::MeasuredQuantityProperty>(self.get_property(config_key));
+			if (property != nullptr)
+				property->change_value(QVariant::fromValue(value));
+			// TODO: throw when cast failed
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a measured quantity value to the given config key.\n\n"
