@@ -190,8 +190,8 @@ void DeviceTreeModel::add_channel(shared_ptr<channels::BaseChannel> channel,
 		}
 
 		// Signals
-		for (const auto &signal_pair : channel->signal_map()) {
-			add_signal(signal_pair.second, channel_item);
+		for (const auto &signal : channel->signals()) {
+			add_signal(signal, channel_item);
 		}
 	}
 }

@@ -319,6 +319,17 @@ Unit get_unit(const sigrok::Unit *sr_unit)
 	return Unit::Unknown;
 }
 
+Unit get_unit(uint32_t sr_unit)
+{
+	try {
+		const sigrok::Unit *sr_u = sigrok::Unit::get(
+			static_cast<int>(sr_unit));
+		return get_unit(sr_u);
+	}
+	catch (sigrok::Error const&) {
+		return Unit::Unknown;
+	}
+}
 uint32_t get_sr_unit_id(Unit unit)
 {
 	for (const auto &entry : unit_map) {

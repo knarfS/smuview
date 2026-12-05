@@ -37,7 +37,6 @@
 #include "src/data/datautil.hpp"
 #include "src/devices/deviceref.hpp"
 
-using std::map;
 using std::mutex;
 using std::set;
 using std::shared_ptr;
@@ -151,7 +150,21 @@ public:
 		data::Quantity quantity,
 		set<data::QuantityFlag> quantity_flags,
 		data::Unit unit,
-		string custom_name = "");
+		const string &custom_name = "");
+
+	/**
+	 * Get an existing signal by its quantity, quantity_flags, unit and custom
+	 * name, if already added to and available for the channel.
+	 * When unit is `Unit::Unknown`, the unit is ignored and the first matching
+	 * signal form this channel is returned.
+	 * Same for custom name, when empty, the name is ignored and the first
+	 * matching signal is returned.
+	 */
+	shared_ptr<data::BaseSignal> get_signal(
+		data::Quantity quantity,
+		set<data::QuantityFlag> quantity_flags,
+		data::Unit unit,
+		const string &custom_name = "");
 
 	/**
 	 * Get the currently active signal
@@ -159,14 +172,7 @@ public:
 	shared_ptr<data::BaseSignal> current_signal();
 
 	/**
-	 * Get all signals for this channel. A measurement quantity can only have
-	 * one corresponding signal.
-	 */
-	map<measured_quantity_t, shared_ptr<data::BaseSignal>> signal_map();
-
-	/**
 	 * Get all signals for this channel.
-	 * This function is especially for the Python bindings.
 	 */
 	vector<shared_ptr<data::BaseSignal>> signals();
 
@@ -202,10 +208,21 @@ protected:
 	bool fixed_signal_;
 	/** The currently active signal */
 	shared_ptr<data::BaseSignal> current_signal_;
-	/** Maps the measuremnet quantity to a signal */
-	map<measured_quantity_t, shared_ptr<data::BaseSignal>> signal_map_;
-	/** Protects the signal_map_ and current_signal_ */
+	/** All signals of this channel */
+	vector<shared_ptr<data::BaseSignal>> signals_;
+	/** Protects signals_ and current_signal_ */
 	mutex signals_mutex_;
+
+private:
+	/**
+	 * `BaseChannel::get_signal()` variant without a mutex.
+	 */
+	shared_ptr<data::BaseSignal> get_signal_unlocked(
+		data::Quantity quantity,
+		set<data::QuantityFlag> quantity_flags,
+		data::Unit unit,
+		const string &custom_name = "");
+
 
 Q_SIGNALS:
 	void enabled_changed(const bool enabled);

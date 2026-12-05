@@ -23,6 +23,7 @@
 #include <set>
 #include <string>
 
+#include "src/channels/channelenums.hpp"
 #include "src/devices/deviceref.hpp"
 
 namespace sv {
@@ -33,6 +34,7 @@ struct ChannelRef
 	devices::DeviceRef device;
 	std::set<std::string> channel_group_names;
 	std::string id;
+	channels::ChannelType type;
 	std::string name;
 };
 

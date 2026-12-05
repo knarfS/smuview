@@ -26,6 +26,7 @@
 #include <utility>
 #include <vector>
 
+#include "src/channels/channelenums.hpp"
 #include "src/channels/channelref.hpp"
 #include "src/data/analogsamplesignal.hpp"
 #include "src/data/analogtimesignal.hpp"
@@ -58,7 +59,7 @@ public:
 			name_,
 			channels::ChannelRef {
 				devices::DeviceRef { "devId", "devName", devices::DeviceType::Multimeter },
-				std::set<std::string> {}, "chId", "chName" });
+				std::set<std::string> {}, "chId", channels::ChannelType::AnalogChannel, "chName" });
 		for (auto [t, v] : samples_) {
 			sig->push_sample(v, t, 7, 3);
 		}
@@ -95,7 +96,7 @@ public:
 			name_,
 			channels::ChannelRef {
 				devices::DeviceRef { "devId", "devName", devices::DeviceType::Multimeter },
-				std::set<std::string> {}, "chId", "chName" });
+				std::set<std::string> {}, "chId", channels::ChannelType::AnalogChannel, "chName" });
 		for (auto [p, v] : samples_) {
 			sig->push_sample(v, p, 7, 3);
 		}

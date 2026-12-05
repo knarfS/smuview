@@ -71,7 +71,6 @@ BOOST_AUTO_TEST_CASE(basechannel_add_signal_concurrent)
 	});
 
 	BOOST_CHECK_EQUAL(channel->signals().size(), quantities.size());
-	BOOST_CHECK_EQUAL(channel->signal_map().size(), quantities.size());
 }
 
 /*
@@ -91,7 +90,6 @@ BOOST_AUTO_TEST_CASE(basechannel_add_signal_same_mq_concurrent)
 	});
 
 	BOOST_CHECK_EQUAL(channel->signals().size(), 1u);
-	BOOST_CHECK_EQUAL(channel->signal_map().size(), 1u);
 }
 
 BOOST_AUTO_TEST_SUITE_END()

@@ -24,6 +24,7 @@
 #include <libsigrokcxx/libsigrokcxx.hpp>
 
 #include "src/data/datautil.hpp"
+#include "src/data/dataenums.hpp"
 #include "test/testutils/boostutil.hpp"
 
 using std::make_pair;
@@ -192,6 +193,13 @@ BOOST_AUTO_TEST_CASE(get_unit_by_sr_unit_test)
 	BOOST_CHECK(get_unit(sigrok::Unit::VOLT) == Unit::Volt);
 	BOOST_CHECK(get_unit(sigrok::Unit::COULOMB) == Unit::Coulomb);
 	BOOST_CHECK(get_unit(nullptr) == Unit::Unknown);
+}
+
+BOOST_AUTO_TEST_CASE(get_unit_by_id_test)
+{
+	BOOST_CHECK(get_unit(sigrok::Unit::VOLT->id()) == Unit::Volt);
+	BOOST_CHECK(get_unit(sigrok::Unit::COULOMB->id()) == Unit::Coulomb);
+	BOOST_CHECK(get_unit(static_cast<uint32_t>(0)) == Unit::Unknown);
 }
 
 BOOST_AUTO_TEST_CASE(get_sr_unit_id_by_unit_test)

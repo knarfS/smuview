@@ -294,10 +294,8 @@ map<shared_ptr<sigrok::Channel>, shared_ptr<channels::BaseChannel>>
 vector<shared_ptr<data::BaseSignal>> BaseDevice::signals() const
 {
 	vector<shared_ptr<sv::data::BaseSignal>> signals;
-	for (const auto &ch_pair : channel_map_) {
-		for (const auto &signal_pair : ch_pair.second->signal_map()) {
-			signals.push_back(signal_pair.second);
-		}
+	for (const auto &[_, ch] : channel_map_) {
+		signals.insert(signals.end(), ch->signals().begin(), ch->signals().end());
 	}
 	return signals;
 }
