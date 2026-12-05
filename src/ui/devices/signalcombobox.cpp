@@ -88,8 +88,7 @@ void SignalComboBox::fill_signals()
 	if (channel_ == nullptr)
 		return;
 
-	for (const auto &signal_pair : channel_->signal_map()) {
-		const auto signal = signal_pair.second;
+	for (const auto &signal : channel_->signals()) {
 		if (filter_active_ && filter_quantity_ != signal->quantity())
 			continue;
 		this->addItem(signal->display_name(), QVariant::fromValue(signal));

@@ -249,6 +249,15 @@ bool is_valid_sr_quantity_flag(data::QuantityFlag quantity_flag);
 Unit get_unit(const sigrok::Unit *sr_unit);
 
 /**
+ * Return the corresponding Unit for a sigrok Unit (unit32_t)
+ *
+ * @param sr_unit The sigrok Unit as uint32_t
+ *
+ * @return The Unit.
+ */
+Unit get_unit(uint32_t sr_unit);
+
+/**
  * Return the corresponding sigrok Unit ID for a Unit
  *
  * @param unit The Unit

@@ -223,13 +223,11 @@ void init_Channel(py::module &module)
 		"-------\n"
 		"str\n"
 		"    The name of the channel.");
-	py_base_channel.def("add_signal",
-		(shared_ptr<sv::data::BaseSignal> (sv::channels::BaseChannel::*)
-		(sv::data::Quantity, set<sv::data::QuantityFlag>, sv::data::Unit, std::string))
-			&sv::channels::BaseChannel::add_signal,
+	py_base_channel.def("add_signal", &sv::channels::BaseChannel::add_signal,
 		py::arg("quantity"), py::arg("quantity_flags"), py::arg("unit"),
 		py::arg("custom_name") = "",
-		"Add a new signal to the channel.\n\n"
+		"Add a new signal to the channel or return an existing one if it matches "
+		"the given quantity, quantity flags, unit and custom name (if provided).\n\n"
 		"Parameters\n"
 		"----------\n"
 		"quantity : Quantity\n"

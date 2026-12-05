@@ -25,6 +25,7 @@
 #include <QSettings>
 
 #include "settingsmanager.hpp"
+#include "src/data/datautil.hpp"
 #include "src/session.hpp"
 #include "src/channels/basechannel.hpp"
 #include "src/data/properties/baseproperty.hpp"
@@ -136,6 +137,15 @@ void SettingsManager::save_signal(
 		data::datautil::get_sr_quantity_id(signal->quantity()));
 	settings.setValue(key_prefix + "signal_sr_qf", QVariant::fromValue<uint64_t>(
 		data::datautil::get_sr_quantity_flags_id(signal->quantity_flags())));
+	settings.setValue(key_prefix + "signal_sr_unit",
+		data::datautil::get_sr_unit_id(signal->unit()));
+
+	// Save name only for user channels
+	if (signal->parent_channel_ref().type ==
+			sv::channels::ChannelType::UserChannel) {
+		settings.setValue(
+			key_prefix + "signal_name", QString::fromStdString(signal->name()));
+	}
 }
 
 void SettingsManager::save_property(
@@ -264,15 +274,34 @@ shared_ptr<data::BaseSignal> SettingsManager::restore_signal(
 			!settings.contains(signal_key+"_sr_qf"))
 		return nullptr;
 
-	auto sr_q = settings.value(signal_key+"_sr_q").value<uint32_t>();
-	auto sr_qf = settings.value(signal_key+"_sr_qf").value<uint64_t>();
-	auto mq = make_pair(
-		data::datautil::get_quantity(sr_q),
-		data::datautil::get_quantity_flags(sr_qf));
-	if (channel->signal_map().count(mq) == 0)
-		return nullptr;
+	auto q = data::datautil::get_quantity(
+		settings.value(signal_key+"_sr_q").value<uint32_t>());
+	auto qf = data::datautil::get_quantity_flags(
+		settings.value(signal_key+"_sr_qf").value<uint64_t>());
 
-	return channel->signal_map().at(mq);
+	// The signal name is only used for user channels, it is optional
+	string name = settings.contains(signal_key+"_name")
+		? settings.value(signal_key+"_name").toString().toStdString() : "";
+
+	if (settings.contains(signal_key+"_sr_unit")) {
+		auto unit = data::datautil::get_unit(
+			settings.value(signal_key+"_sr_unit").value<uint32_t>());
+		return channel->get_signal(q, qf, unit, name);
+	}
+
+	// Previously, the unit was not stored but is needed to identify a signal.
+	// This is the fallback by getting a matching signal without checking for
+	// the unit and to make the old settings compatible.
+	// This special search is implemented here and not in
+	// `BaseChannel::get_signal()`, because this behavior is only needed here.
+	// TODO: remove the check and use unit unconditionally at some point
+	const auto &signals = channel->signals();
+	for (const auto &signal : signals) {
+		if (q == signal->quantity() && qf == signal->quantity_flags() &&
+				(name.empty() || name == signal->name()))
+			return signal;
+	}
+	return nullptr;
 }
 
 } // namespace sv

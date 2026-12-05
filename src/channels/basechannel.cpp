@@ -19,12 +19,12 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#include <algorithm>
 #include <cassert>
 #include <memory>
 #include <mutex>
 #include <set>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include <QDebug>
@@ -42,7 +42,6 @@
 #include "src/devices/basedevice.hpp"
 #include "src/devices/deviceref.hpp"
 
-using std::make_pair;
 using std::make_shared;
 using std::set;
 using std::shared_ptr;
@@ -145,7 +144,7 @@ shared_ptr<data::BaseSignal> BaseChannel::add_signal(
 	data::Quantity quantity,
 	set<data::QuantityFlag> quantity_flags,
 	data::Unit unit,
-	string custom_name)
+	const string &custom_name)
 {
 	shared_ptr<data::BaseSignal> signal;
 	bool sig_added = false;
@@ -153,12 +152,14 @@ shared_ptr<data::BaseSignal> BaseChannel::add_signal(
 	{
 		std::scoped_lock lock(signals_mutex_);
 
-		/* This is already the current signal */
-		if (current_signal_ && current_signal_->quantity() == quantity &&
-				current_signal_->quantity_flags() == quantity_flags)
+		signal = get_signal_unlocked(
+			quantity, quantity_flags, unit, custom_name);
+
+		// This is already the current signal
+		if (signal && current_signal_ && signal == current_signal_)
 			return current_signal_;
 
-		if (!signal_map_.empty() && fixed_signal_) {
+		if (!signals_.empty() && fixed_signal_) {
 			qCritical() << "WARNING: Adding unexpected signal ["
 				<< data::datautil::format_quantity(quantity) << " "
 				<< data::datautil::format_quantity_flags(quantity_flags, " ")
@@ -170,20 +171,17 @@ shared_ptr<data::BaseSignal> BaseChannel::add_signal(
 			qCritical() << "WARNING: Please fix this in the libsigrok driver!";
 		}
 
-		measured_quantity_t mq = make_pair(quantity, quantity_flags);
-		if (signal_map_.count(mq) == 0) {
+		if (signal == nullptr) {
 			signal = make_shared<data::AnalogTimeSignal>(
 				quantity, quantity_flags, unit, custom_name,
 				channels::ChannelRef {
-					parent_device_ref_, channel_group_names_, id_, name_});
-			signal_map_.insert(make_pair(mq, signal));
+					parent_device_ref_, channel_group_names_,
+					id_, type_, name_});
+			signals_.push_back(signal);
 			sig_added = true;
 
 			qInfo() << "BaseChannel::add_signal(): New signal added to cannel "
 				<< display_name() << ": " << signal->display_name();
-		}
-		else {
-			signal = signal_map_.at(mq);
 		}
 
 		current_signal_ = signal;
@@ -196,6 +194,35 @@ shared_ptr<data::BaseSignal> BaseChannel::add_signal(
 	return signal;
 }
 
+shared_ptr<data::BaseSignal> BaseChannel::get_signal(
+	data::Quantity quantity,
+	set<data::QuantityFlag> quantity_flags,
+	data::Unit unit,
+	const string &custom_name)
+{
+	std::scoped_lock lock(signals_mutex_);
+
+	return get_signal_unlocked(quantity, quantity_flags, unit, custom_name);
+}
+
+shared_ptr<data::BaseSignal> BaseChannel::get_signal_unlocked(
+	data::Quantity quantity,
+	set<data::QuantityFlag> quantity_flags,
+	data::Unit unit,
+	const string &custom_name)
+{
+	auto it = std::find_if(signals_.begin(), signals_.end(),
+		[&](const shared_ptr<data::BaseSignal> &s) {
+			return s->quantity() == quantity &&
+				s->quantity_flags() == quantity_flags &&
+				s->unit() == unit &&
+				(custom_name.empty() || s->name() == custom_name);
+		}
+	);
+
+	return it != signals_.end() ? *it : nullptr;
+}
+
 shared_ptr<data::BaseSignal> BaseChannel::current_signal()
 {
 	std::scoped_lock lock(signals_mutex_);
@@ -203,25 +230,11 @@ shared_ptr<data::BaseSignal> BaseChannel::current_signal()
 	return current_signal_;
 }
 
-map<measured_quantity_t, shared_ptr<data::BaseSignal>>
-	BaseChannel::signal_map()
+vector<shared_ptr<data::BaseSignal>> BaseChannel::signals()
 {
 	std::scoped_lock lock(signals_mutex_);
 
-	return signal_map_;
-}
-
-vector<shared_ptr<data::BaseSignal>> BaseChannel::signals()
-{
-	vector<shared_ptr<data::BaseSignal>> signals;
-	{
-		std::scoped_lock lock(signals_mutex_);
-
-		for (const auto &signal_pair : signal_map_) {
-			signals.push_back(signal_pair.second);
-		}
-	}
-	return signals;
+	return signals_;
 }
 
 void BaseChannel::clear_signals()
