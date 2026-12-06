@@ -42,29 +42,18 @@ BaseSignal::BaseSignal(
 		const string &custom_name,
 		const channels::ChannelRef &parent_channel) :
 	quantity_(quantity),
+	quantity_name_(datautil::format_quantity(quantity_)),
 	quantity_flags_(quantity_flags),
+	quantity_flags_name_(datautil::format_quantity_flags(quantity_flags_, " ")),
 	unit_(unit),
+	unit_name_(datautil::format_unit(unit_)),
+	name_(init_name(custom_name, quantity_flags, unit, parent_channel)),
 	parent_channel_ref_(parent_channel)
 {
 	/* TODO
 	if (!util::is_valid_sr_quantity(sr_quantity_))
 		throw std::runtime_error("Invalide quantity for BaseSignal()");
 	*/
-
-	quantity_name_ = data::datautil::format_quantity(quantity_);
-	quantity_flags_name_ = data::datautil::format_quantity_flags(
-		quantity_flags_, QString(" "));
-	unit_name_ = data::datautil::format_unit(unit_);
-
-	if (custom_name.empty()) {
-		name_ = parent_channel_ref_.name + " [" + unit_name_.toStdString();
-		if (!quantity_flags_.empty())
-			name_ += " " + quantity_flags_name_.toStdString();
-		name_ += "]";
-	}
-	else {
-		name_ = custom_name;
-	}
 }
 
 BaseSignal::~BaseSignal()
@@ -102,14 +91,6 @@ QString BaseSignal::unit_name() const
 	return unit_name_;
 }
 
-void BaseSignal::set_name(const string &custom_name)
-{
-	if (!custom_name.empty()) {
-		name_ = custom_name;
-		Q_EMIT name_changed(name_);
-	}
-}
-
 string BaseSignal::name() const
 {
 	return name_;
@@ -123,6 +104,25 @@ QString BaseSignal::display_name() const
 const channels::ChannelRef &BaseSignal::parent_channel_ref() const
 {
 	return parent_channel_ref_;
+}
+
+string BaseSignal::init_name(const string &custom_name,
+	const set<data::QuantityFlag> &quantity_flags,
+	data::Unit unit,
+	const channels::ChannelRef &parent_channel_ref) const
+{
+	if (!custom_name.empty())
+		return custom_name;
+
+	string name = parent_channel_ref.name + " ["
+		+ datautil::format_unit(unit).toStdString();
+	if (!quantity_flags.empty()) {
+		name += " " + datautil::format_quantity_flags(
+			quantity_flags, " ").toStdString();
+	}
+	name += "]";
+
+	return name;
 }
 
 } // namespace data

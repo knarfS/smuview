@@ -93,11 +93,6 @@ public:
 	QString unit_name() const;
 
 	/**
-	 * Set a custom name for this signal.
-	 */
-	void set_name(const string &custom_name);
-
-	/**
 	 * Get the name of this signal.
 	 */
 	string name() const;
@@ -113,19 +108,22 @@ public:
 	const channels::ChannelRef &parent_channel_ref() const;
 
 protected:
-	data::Quantity quantity_;
-	QString quantity_name_;
-	set<data::QuantityFlag> quantity_flags_;
-	QString quantity_flags_name_;
-	data::Unit unit_;
-	QString unit_name_;
+	const data::Quantity quantity_;
+	const QString quantity_name_;
+	const set<data::QuantityFlag> quantity_flags_;
+	const QString quantity_flags_name_;
+	const data::Unit unit_;
+	const QString unit_name_;
 
-	string name_;
+	const string name_;
 
 	const channels::ChannelRef parent_channel_ref_;
 
-Q_SIGNALS:
-	void name_changed(const std::string &name);
+private:
+	string init_name(const string &custom_name,
+		const set<data::QuantityFlag> &quantity_flags,
+		data::Unit unit,
+		const channels::ChannelRef &parent_channel_ref) const;
 
 };
 

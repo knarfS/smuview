@@ -295,12 +295,6 @@ void init_Signal(py::module &module)
 		"-------\n"
 		"str\n"
 		"    The name of the signal.");
-	py_base_signal.def("set_name", &sv::data::BaseSignal::set_name,
-		"Set a custom name for the signal.\n\n"
-		"Parameters\n"
-		"----------\n"
-		"custom_name : str\n"
-		"    A custom name for the signal. If empty, the signal name will be automatically generated.");
 	py_base_signal.def("sample_count", &sv::data::BaseSignal::sample_count,
 		"Return the number of samples of the signal.\n\n"
 		"Returns\n"
