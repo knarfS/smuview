@@ -99,10 +99,11 @@ protected:
 	void feed_in_logic(shared_ptr<sigrok::Logic> sr_logic) override;
 	void feed_in_analog(shared_ptr<sigrok::Analog> sr_analog) override;
 
+	shared_ptr<data::properties::UInt64Property> samplerate_prop_;
+
 private:
 	double frame_start_timestamp_;
 	uint64_t cur_samplerate_;
-	shared_ptr<data::properties::UInt64Property> samplerate_prop_;
 
 };
 

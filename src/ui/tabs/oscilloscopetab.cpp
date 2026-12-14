@@ -26,6 +26,8 @@
 #include <libsigrokcxx/libsigrokcxx.hpp>
 
 #include "oscilloscopetab.hpp"
+#include "src/devices/oscilloscopedevice.hpp"
+#include "src/ui/views/scopeplotview.hpp"
 #include "src/settingsmanager.hpp"
 #include "src/channels/basechannel.hpp"
 #include "src/data/analogtimesignal.hpp"
@@ -37,6 +39,7 @@
 #include "src/ui/views/scopetriggercontrolview.hpp"
 #include "src/ui/views/viewhelper.hpp"
 
+using std::dynamic_pointer_cast;
 using std::static_pointer_cast;
 
 namespace sv {
@@ -47,12 +50,9 @@ OscilloscopeTab::OscilloscopeTab(Session &session,
 		shared_ptr<sv::devices::HardwareDevice> device, QWidget *parent) :
 	DeviceTab(session, device, parent)
 {
-	if (SettingsManager::restore_settings() &&
-			SettingsManager::has_device_settings(device)) {
-		restore_settings();
-	}
-	else
-		setup_ui();
+	// The scope screen is not part of the saved settings yet: always build
+	// the default layout.
+	setup_ui();
 }
 
 void OscilloscopeTab::setup_ui()
@@ -72,33 +72,12 @@ void OscilloscopeTab::setup_ui()
 		}
 	}
 
-	size_t added_channels = 0;
-	//ui::views::TimePlotView *plot_view = NULL;
-	for (const auto &chg_pair : device_->channel_group_map()) {
-		/* TODO: for now, only the first two channles are displayed. */
-		if (added_channels >= 2)
-			break;
-
-		/* TODO: We assume, that every channel group has just one channel. */
-		// Only get the first channel, and ignore the others
-		auto channel = chg_pair.second.at(0);
-		if (!channel)
-			continue;
-
-		//shared_ptr<data::AnalogScopeSignal> signal; // TODO
-		auto signal = static_pointer_cast<data::AnalogTimeSignal>(
-			channel->current_signal());
-		++added_channels;
-
-		// TODO: Voltage plot
-		/*
-		if (!plot_view) {
-			plot_view = new ui::views::PlotView(session_, signal);
-			add_view(plot_view, Qt::TopDockWidgetArea);
-		}
-		else
-			plot_view->add_time_curve(signal);
-		*/
+	// Scope screen with the latest frame of all channels
+	auto scope_device =
+		dynamic_pointer_cast<sv::devices::OscilloscopeDevice>(device_);
+	if (scope_device) {
+		auto *plot_view = new ui::views::ScopePlotView(session_, scope_device);
+		add_view(plot_view, Qt::TopDockWidgetArea);
 	}
 }
 

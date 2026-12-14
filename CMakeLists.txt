@@ -368,6 +368,7 @@ set(smuview_SOURCES
 	src/ui/views/powerpanelview.cpp
 	src/ui/views/generatorcontrolview.cpp
 	src/ui/views/scopehorizontalcontrolview.cpp
+	src/ui/views/scopeplotview.cpp
 	src/ui/views/scopetriggercontrolview.cpp
 	src/ui/views/scopeverticalcontrolview.cpp
 	src/ui/views/sequenceoutputview.cpp
