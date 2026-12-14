@@ -28,10 +28,12 @@
 #include "src/settingsmanager.hpp"
 #include "src/util.hpp"
 #include "src/devices/basedevice.hpp"
+#include "src/data/properties/doubleproperty.hpp"
 #include "src/devices/configurable.hpp"
 #include "src/ui/datatypes/doublespinbox.hpp"
 #include "src/ui/datatypes/stringcombobox.hpp"
 
+using std::dynamic_pointer_cast;
 using std::shared_ptr;
 using sv::devices::ConfigKey;
 
@@ -77,7 +79,16 @@ void ScopeTriggerControlView::setup_ui()
 	// HPos
 	hpos_spin_ = new ui::datatypes::DoubleSpinBox(
 		configurable_->get_property(ConfigKey::HorizTriggerPos), true, true);
-	layout->addRow(tr("Horiz. Pos"), hpos_spin_);
+	// Drivers that list 0..1 take the position as a fraction of the record.
+	auto hpos_prop = dynamic_pointer_cast<data::properties::DoubleProperty>(
+		configurable_->get_property(ConfigKey::HorizTriggerPos));
+	if (hpos_prop && hpos_prop->is_listable() && hpos_prop->max() <= 1) {
+		hpos_spin_->setSuffix("");
+		hpos_spin_->setToolTip(tr("Pre-trigger part of the record (0 to 1)"));
+		layout->addRow(tr("Pre-trigger"), hpos_spin_);
+	}
+	else
+		layout->addRow(tr("Horiz. Pos"), hpos_spin_);
 
 	this->central_widget_->setLayout(layout);
 }

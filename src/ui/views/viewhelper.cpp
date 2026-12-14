@@ -98,9 +98,7 @@ vector<BaseView *> get_views_for_configurable(Session &session,
 
 	// Vertical control for scopes
 	if (is_oscilloscope_device(device_type) &&
-		(configurable->has_get_config(ConfigKey::Enabled) ||
-		configurable->has_set_config(ConfigKey::Enabled) ||
-		configurable->has_get_config(ConfigKey::VDiv) ||
+		(configurable->has_get_config(ConfigKey::VDiv) ||
 		configurable->has_set_config(ConfigKey::VDiv) ||
 		configurable->has_get_config(ConfigKey::Coupling) ||
 		configurable->has_set_config(ConfigKey::Coupling) ||
@@ -125,7 +123,9 @@ vector<BaseView *> get_views_for_configurable(Session &session,
 	// Horizontal control for scopes
 	if (is_oscilloscope_device(device_type) &&
 		(configurable->has_get_config(ConfigKey::TimeBase) ||
-		configurable->has_set_config(ConfigKey::TimeBase))) {
+		configurable->has_set_config(ConfigKey::TimeBase) ||
+		configurable->has_set_config(ConfigKey::Samplerate) ||
+		configurable->has_set_config(ConfigKey::LimitSamples))) {
 
 		views.push_back(new ScopeHorizontalControlView(session, configurable));
 	}

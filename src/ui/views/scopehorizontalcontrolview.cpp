@@ -63,34 +63,63 @@ void ScopeHorizontalControlView::setup_ui()
 {
 	QFormLayout *layout = new QFormLayout();
 
-	// Samplerate
-	samplerate_label_ = new ui::datatypes::UInt64Label(
-		configurable_->get_property(ConfigKey::Samplerate), true);
-	layout->addRow(tr("Samplerate"), samplerate_label_);
+	samplerate_label_ = nullptr;
+	samplerate_box_ = nullptr;
+	timebase_box_ = nullptr;
+	record_length_spin_ = nullptr;
+	buffer_size_box_ = nullptr;
+	average_check_ = nullptr;
+	average_count_box_ = nullptr;
+	average_count_spin_ = nullptr;
+
+	// Samplerate: selectable where the device allows it.
+	auto samplerate_prop = configurable_->get_property(ConfigKey::Samplerate);
+	if (samplerate_prop && samplerate_prop->is_setable() &&
+			samplerate_prop->is_listable()) {
+		samplerate_box_ = new ui::datatypes::UInt64ComboBox(
+			samplerate_prop, true, true);
+		layout->addRow(tr("Samplerate"), samplerate_box_);
+	}
+	else if (samplerate_prop) {
+		samplerate_label_ = new ui::datatypes::UInt64Label(
+			samplerate_prop, true);
+		layout->addRow(tr("Samplerate"), samplerate_label_);
+	}
 
 	// Timebase
-	timebase_box_ = new ui::datatypes::RationalComboBox(
-		configurable_->get_property(ConfigKey::TimeBase), true, true);
-	layout->addRow(tr("Timebase"), timebase_box_);
+	if (auto prop = configurable_->get_property(ConfigKey::TimeBase)) {
+		timebase_box_ = new ui::datatypes::RationalComboBox(prop, true, true);
+		layout->addRow(tr("Timebase"), timebase_box_);
+	}
+
+	// Record length
+	if (auto prop = configurable_->get_property(ConfigKey::LimitSamples)) {
+		record_length_spin_ = new ui::datatypes::UInt64SpinBox(
+			prop, true, true);
+		record_length_spin_->setSuffix(tr(" samples"));
+		layout->addRow(tr("Record length"), record_length_spin_);
+	}
 
 	// Buffer
-	buffer_size_box_ = new ui::datatypes::UInt64ComboBox(
-		configurable_->get_property(ConfigKey::BufferSize), true, true);
-	layout->addRow(tr("Buffer size"), buffer_size_box_);
+	if (auto prop = configurable_->get_property(ConfigKey::BufferSize)) {
+		buffer_size_box_ = new ui::datatypes::UInt64ComboBox(prop, true, true);
+		layout->addRow(tr("Buffer size"), buffer_size_box_);
+	}
 
 	// Average mode
-	average_check_ = new ui::datatypes::BoolCheckBox(
-		configurable_->get_property(ConfigKey::Averaging), true, true);
-	layout->addRow(tr("Averaging"), average_check_);
+	if (auto prop = configurable_->get_property(ConfigKey::Averaging)) {
+		average_check_ = new ui::datatypes::BoolCheckBox(prop, true, true);
+		layout->addRow(tr("Averaging"), average_check_);
+	}
 
 	// Average count
 	auto avg_samples_prop = configurable_->get_property(ConfigKey::AvgSamples);
-	if (avg_samples_prop->is_listable()) {
+	if (avg_samples_prop && avg_samples_prop->is_listable()) {
 		average_count_box_ = new ui::datatypes::UInt64ComboBox(
 			avg_samples_prop, true, true);
 		layout->addRow(tr("Average count"), average_count_box_);
 	}
-	else {
+	else if (avg_samples_prop) {
 		average_count_spin_ = new ui::datatypes::UInt64SpinBox(
 			avg_samples_prop, true, true);
 		layout->addRow(tr("Average count"), average_count_spin_);

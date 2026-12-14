@@ -74,7 +74,9 @@ private:
 	shared_ptr<sv::devices::Configurable> configurable_;
 
 	ui::datatypes::UInt64Label *samplerate_label_;
+	ui::datatypes::UInt64ComboBox *samplerate_box_;
 	ui::datatypes::RationalComboBox *timebase_box_;
+	ui::datatypes::UInt64SpinBox *record_length_spin_;
 	ui::datatypes::UInt64ComboBox *buffer_size_box_;
 	ui::datatypes::BoolCheckBox *average_check_;
 	ui::datatypes::UInt64ComboBox *average_count_box_;
