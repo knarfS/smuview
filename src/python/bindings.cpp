@@ -429,7 +429,8 @@ void init_Configurable(py::module &module)
 		"    The float value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, std::string value) {
-			self.config_interface()->set_config(config_key, value);
+			// Glib::ustring gives a variant of type 's'; std::string gives 'ay'.
+			self.config_interface()->set_config(config_key, Glib::ustring(value));
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a string value to the given config key.\n\n"
