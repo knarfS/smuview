@@ -216,6 +216,10 @@ void init_Enums(py::module &module)
 	module.attr("__pdoc__")["ConfigKey.DeviceMode"] = "Device mode for multi-function devices.";
 	py_config_key.value("TestMode", sv::devices::ConfigKey::TestMode);
 	module.attr("__pdoc__")["ConfigKey.TestMode"] = "Self test mode.";
+	py_config_key.value("DutyCycle", sv::devices::ConfigKey::DutyCycle);
+	module.attr("__pdoc__")["ConfigKey.DutyCycle"] = "Duty cycle of a generator output, in percent.";
+	py_config_key.value("LimitSamples", sv::devices::ConfigKey::LimitSamples);
+	module.attr("__pdoc__")["ConfigKey.LimitSamples"] = "Record length of a scope, in samples.";
 	py_config_key.value("Unknown", sv::devices::ConfigKey::Unknown);
 	module.attr("__pdoc__")["ConfigKey.Unknown"] = "Unknown config key.";
 	py_config_key.def_static("get_data_type", &sv::devices::deviceutil::get_data_type_for_config_key,

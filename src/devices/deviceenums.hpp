@@ -268,6 +268,10 @@ enum class ConfigKey
 	DeviceMode,
 	/** Self test mode. */
 	TestMode,
+	/** Duty cycle of a generator output, in percent. */
+	DutyCycle,
+	/** Number of samples to acquire (record length of a scope). */
+	LimitSamples,
 	/** Unknown config key. */
 	Unknown,
 };

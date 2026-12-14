@@ -148,6 +148,8 @@ map<ConfigKey, data::Unit> config_key_unit_map = {
 	{ ConfigKey::DataLog, data::Unit::Boolean },
 	{ ConfigKey::DeviceMode, data::Unit::Unitless },
 	{ ConfigKey::TestMode, data::Unit::Unitless },
+	{ ConfigKey::DutyCycle, data::Unit::Percentage },
+	{ ConfigKey::LimitSamples, data::Unit::Unitless },
 };
 
 } // namespace
