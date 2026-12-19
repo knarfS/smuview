@@ -37,6 +37,7 @@
 #include "src/data/analogtimesignal.hpp"
 #include "src/data/basesignal.hpp"
 #include "src/devices/basedevice.hpp"
+#include "src/data/properties/baseproperty.hpp"
 #include "src/devices/configurable.hpp"
 #include "src/devices/hardwaredevice.hpp"
 #include "src/devices/userdevice.hpp"
@@ -369,6 +370,19 @@ void init_Signal(py::module &module)
 		"    The number of decimal places.");
 }
 
+
+/*
+ * Let the controls of a configurable show a value set from a script: the
+ * GUI widgets follow the property's value_changed signal.
+ */
+static void notify_property(const sv::devices::Configurable &self,
+	sv::devices::ConfigKey config_key)
+{
+	auto property = self.get_property(config_key);
+	if (property && property->is_getable())
+		Q_EMIT property->value_changed(property->value());
+}
+
 void init_Configurable(py::module &module)
 {
 	py::class_<sv::devices::Configurable, std::shared_ptr<sv::devices::Configurable>> py_configurable(module, "Configurable");
@@ -382,6 +396,7 @@ void init_Configurable(py::module &module)
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, bool value) {
 			self.config_interface()->set_config(config_key, value);
+			notify_property(self, config_key);
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a boolean value to the given config key.\n\n"
@@ -394,6 +409,7 @@ void init_Configurable(py::module &module)
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, int32_t value) {
 			self.config_interface()->set_config(config_key, value);
+			notify_property(self, config_key);
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set an integer value to the given config key.\n\n"
@@ -406,6 +422,7 @@ void init_Configurable(py::module &module)
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, uint64_t value) {
 			self.config_interface()->set_config(config_key, value);
+			notify_property(self, config_key);
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set an unsigned integer value to the given config key.\n\n"
@@ -418,6 +435,7 @@ void init_Configurable(py::module &module)
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, double value) {
 			self.config_interface()->set_config(config_key, value);
+			notify_property(self, config_key);
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a double value to the given config key.\n\n"
@@ -429,7 +447,9 @@ void init_Configurable(py::module &module)
 		"    The float value to set.");
 	py_configurable.def("set_config",
 		[](const sv::devices::Configurable &self, sv::devices::ConfigKey config_key, std::string value) {
-			self.config_interface()->set_config(config_key, value);
+			// Glib::ustring gives a variant of type 's'; std::string gives 'ay'.
+			self.config_interface()->set_config(config_key, Glib::ustring(value));
+			notify_property(self, config_key);
 		},
 		py::arg("config_key"), py::arg("value"),
 		"Set a string value to the given config key.\n\n"
