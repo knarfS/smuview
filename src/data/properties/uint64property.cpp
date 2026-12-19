@@ -140,6 +140,17 @@ bool UInt64Property::list_config()
 			return false;
 		}
 	}
+	else if (config_key_ == devices::ConfigKey::LimitSamples) {
+		// Drivers list the record length as a (min, max) tuple.
+		Glib::VariantIter iter(gvar);
+		if (iter.next_value(gvar))
+			min_ = Glib::VariantBase::cast_dynamic
+				<Glib::Variant<guint64>>(gvar).get();
+		if (iter.next_value(gvar))
+			max_ = Glib::VariantBase::cast_dynamic
+				<Glib::Variant<guint64>>(gvar).get();
+		step_ = 1;
+	}
 	else if (config_key_ == devices::ConfigKey::SampleInterval) {
 		// TODO: *data = std_gvar_tuple_array(ARRAY_AND_SIZE(kecheng_kc_330b_sample_intervals));
 		Glib::VariantIter iter(gvar);

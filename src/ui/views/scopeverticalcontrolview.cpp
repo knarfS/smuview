@@ -62,29 +62,39 @@ void ScopeVerticalControlView::setup_ui()
 	QFormLayout *layout = new QFormLayout();
 
 	// Enable channel
-	enable_check_ = new ui::datatypes::BoolCheckBox(
-		configurable_->get_property(ConfigKey::Enabled), true, true);
-	layout->addRow(tr("Enable"), enable_check_);
+	enable_check_ = nullptr;
+	if (auto prop = configurable_->get_property(ConfigKey::Enabled)) {
+		enable_check_ = new ui::datatypes::BoolCheckBox(prop, true, true);
+		layout->addRow(tr("Enable"), enable_check_);
+	}
 
 	// VDiv
-	vdiv_box_ = new ui::datatypes::RationalComboBox(
-		configurable_->get_property(ConfigKey::VDiv), true, true);
-	layout->addRow(tr("VDiv"), vdiv_box_);
+	vdiv_box_ = nullptr;
+	if (auto prop = configurable_->get_property(ConfigKey::VDiv)) {
+		vdiv_box_ = new ui::datatypes::RationalComboBox(prop, true, true);
+		layout->addRow(tr("VDiv"), vdiv_box_);
+	}
 
 	// Coupling
-	coupling_box_ = new ui::datatypes::StringComboBox(
-		configurable_->get_property(ConfigKey::Coupling), true, true);
-	layout->addRow(tr("Coupling"), coupling_box_);
+	coupling_box_ = nullptr;
+	if (auto prop = configurable_->get_property(ConfigKey::Coupling)) {
+		coupling_box_ = new ui::datatypes::StringComboBox(prop, true, true);
+		layout->addRow(tr("Coupling"), coupling_box_);
+	}
 
 	// Filter
-	filter_check_ = new ui::datatypes::BoolCheckBox(
-		configurable_->get_property(ConfigKey::Filter), true, true);
-	layout->addRow(tr("Filter"), filter_check_);
+	filter_check_ = nullptr;
+	if (auto prop = configurable_->get_property(ConfigKey::Filter)) {
+		filter_check_ = new ui::datatypes::BoolCheckBox(prop, true, true);
+		layout->addRow(tr("Filter"), filter_check_);
+	}
 
 	// Probe factor
-	probe_factor_box_ = new ui::datatypes::UInt64ComboBox(
-		configurable_->get_property(ConfigKey::ProbeFactor), true, true);
-	layout->addRow(tr("Probe"), probe_factor_box_);
+	probe_factor_box_ = nullptr;
+	if (auto prop = configurable_->get_property(ConfigKey::ProbeFactor)) {
+		probe_factor_box_ = new ui::datatypes::UInt64ComboBox(prop, true, true);
+		layout->addRow(tr("Probe"), probe_factor_box_);
+	}
 
 	this->central_widget_->setLayout(layout);
 }

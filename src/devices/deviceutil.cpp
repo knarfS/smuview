@@ -142,6 +142,8 @@ static const std::vector<ConfigKeyMapping> config_key_map = {
 	{ ConfigKey::DataLog,                          sigrok::ConfigKey::DATALOG,                            "Data Log" },
 	{ ConfigKey::DeviceMode,                       sigrok::ConfigKey::DEVICE_MODE,                        "Device Mode" },
 	{ ConfigKey::TestMode,                         sigrok::ConfigKey::TEST_MODE,                          "Test Mode" },
+	{ ConfigKey::DutyCycle,                        sigrok::ConfigKey::DUTY_CYCLE,                         "Duty Cycle" },
+	{ ConfigKey::LimitSamples,                     sigrok::ConfigKey::LIMIT_SAMPLES,                      "Record Length" },
 	{ ConfigKey::Unknown,                          nullptr,                                               "Unknown" },
 };
 

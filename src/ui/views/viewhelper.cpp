@@ -35,6 +35,7 @@
 #include "src/ui/views/dataview.hpp"
 #include "src/ui/views/baseview.hpp"
 #include "src/ui/views/democontrolview.hpp"
+#include "src/ui/views/generatorcontrolview.hpp"
 #include "src/ui/views/genericcontrolview.hpp"
 #include "src/ui/views/measurementcontrolview.hpp"
 #include "src/ui/views/powerpanelview.hpp"
@@ -98,9 +99,7 @@ vector<BaseView *> get_views_for_configurable(Session &session,
 
 	// Vertical control for scopes
 	if (is_oscilloscope_device(device_type) &&
-		(configurable->has_get_config(ConfigKey::Enabled) ||
-		configurable->has_set_config(ConfigKey::Enabled) ||
-		configurable->has_get_config(ConfigKey::VDiv) ||
+		(configurable->has_get_config(ConfigKey::VDiv) ||
 		configurable->has_set_config(ConfigKey::VDiv) ||
 		configurable->has_get_config(ConfigKey::Coupling) ||
 		configurable->has_set_config(ConfigKey::Coupling) ||
@@ -125,9 +124,20 @@ vector<BaseView *> get_views_for_configurable(Session &session,
 	// Horizontal control for scopes
 	if (is_oscilloscope_device(device_type) &&
 		(configurable->has_get_config(ConfigKey::TimeBase) ||
-		configurable->has_set_config(ConfigKey::TimeBase))) {
+		configurable->has_set_config(ConfigKey::TimeBase) ||
+		configurable->has_set_config(ConfigKey::Samplerate) ||
+		configurable->has_set_config(ConfigKey::LimitSamples))) {
 
 		views.push_back(new ScopeHorizontalControlView(session, configurable));
+	}
+
+	// Built-in function generator of a scope
+	if (is_oscilloscope_device(device_type) &&
+		(configurable->has_set_config(ConfigKey::PatternMode) ||
+		configurable->has_set_config(ConfigKey::OutputFrequency) ||
+		configurable->has_set_config(ConfigKey::Amplitude))) {
+
+		views.push_back(new GeneratorControlView(session, configurable));
 	}
 
 	// View for Demo Device
