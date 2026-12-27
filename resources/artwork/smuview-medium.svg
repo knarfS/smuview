@@ -1,0 +1,156 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="96" height="96" viewBox="0 0 96 96">
+  <title>SmuView Logo (Medium)</title>
+  <desc>Medium variant, designed for 96 px (used for 41-96 px)</desc>
+  <!--!
+    This file is part of the SmuView project.
+    Copyright (C) 2026 Frank Stettner, SPDX-License-Identifier: CC-BY-SA-4.0
+    Logo design based on the sigrok logo by Benjamin "wooz" Bois (CC BY-SA 3.0),
+    https://sigrok.org/wiki/Logo
+  -->
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <cc:Work rdf:about="">
+        <dc:title>SmuView Logo (Medium)</dc:title>
+        <dc:creator>Frank Stettner</dc:creator>
+        <dc:source>https://sigrok.org/wiki/Logo</dc:source>
+        <dc:description>Logo design based on the sigrok logo by Benjamin "wooz" Bois, CC BY-SA 3.0</dc:description>
+        <cc:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="rock-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9c5b3"/>
+      <stop offset=".45" stop-color="#aaa590"/>
+      <stop offset="1" stop-color="#85816c"/>
+    </linearGradient>
+    <linearGradient id="rock-top-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d6d2c3"/>
+      <stop offset="1" stop-color="#bdb9a7"/>
+    </linearGradient>
+    <linearGradient id="glass-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171611"/>
+      <stop offset="1" stop-color="#2c2a22"/>
+    </linearGradient>
+    <linearGradient id="sheen-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="knob-gradient" cx=".38" cy=".32" r=".85">
+      <stop offset="0" stop-color="#e2decf"/>
+      <stop offset=".55" stop-color="#aaa590"/>
+      <stop offset="1" stop-color="#7a7661"/>
+    </radialGradient>
+    <linearGradient id="cylinder-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".5"/>
+      <stop offset=".18" stop-color="#000" stop-opacity=".1"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#000" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="metal-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5a5e63"/>
+      <stop offset=".32" stop-color="#f6f8fa"/>
+      <stop offset=".62" stop-color="#b3b9be"/>
+      <stop offset="1" stop-color="#4a4e53"/>
+    </linearGradient>
+    <radialGradient id="ground-shadow-gradient" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#1c1a14" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#1c1a14" stop-opacity="0"/>
+    </radialGradient>
+    <path id="display-path" d="M28.4,39.75 C30.06,33.48 31.29,33.48 32.95,39.75 C34.61,46.02 35.84,46.02 37.5,39.75 C39.16,33.48 40.39,33.48 42.05,39.75 C43.71,46.02 44.94,46.02 46.6,39.75"/>
+    <path id="cable-black-path" d="M56,78.2 H58 C62.5,78.2 66,75.5 66,69 C66,58 63.8,54.5 63.8,48"/>
+    <path id="cable-red-path" d="M56,85 H58.4 C65,85 73.2,82 73.2,74 C73.2,64 71.4,60 71.4,52"/>
+    <path id="probe-handle-path" d="M-3,-3.9 L-3,-19.12 Q-3,-21.4 -0.72,-21.4 L0.72,-21.4 Q3,-21.4 3,-19.12 L3,-3.9 Z"/>
+    <path id="probe-tip-path" d="M-1.7,-25.8 L1.7,-25.8 L0.8,-37.3 L-0.8,-37.3 Z"/>
+  </defs>
+  <!-- ground shadow -->
+  <g id="ground-shadow">
+    <ellipse cx="38" cy="93" rx="28" ry="2.8" fill="url(#ground-shadow-gradient)"/>
+    <ellipse cx="38" cy="92.6" rx="18" ry="1.2" fill="url(#ground-shadow-gradient)"/>
+    <ellipse cx="38" cy="92.6" rx="12" ry="1" fill="url(#ground-shadow-gradient)"/>
+  </g>
+  <!-- stone -->
+  <g id="stone">
+    <polygon points="21.8,24.2 29,23.2 37,24 45,23.1 50,23.4 54.2,28 54,50 53.4,62 54.2,76 54,86.5 52,90.5 47,92.2 36,92.8 26,92.2 22.5,90.2 21,86 21.6,70 20.8,55 21.6,40 21,28.5" fill="url(#rock-gradient)"/>
+    <polygon points="21.8,24.2 29,23.2 37,24 45,23.1 50,23.4 54.2,28 54.2,28.4 47,29.5 40,28.7 32,29.6 25,28.9 21,29.2" fill="url(#rock-top-gradient)"/>
+    <path d="M54.2,28.3 L47,29.5 L40,28.7 L32,29.6 L25,28.9 L21,29.2" fill="none" stroke="#f3f1e8" stroke-opacity=".75" stroke-width=".7" stroke-linejoin="round"/>
+    <polygon points="21.8,24.2 29,23.2 37,24 45,23.1 50,23.4 54.2,28 54,50 53.4,62 54.2,76 54,86.5 52,90.5 47,92.2 36,92.8 26,92.2 22.5,90.2 21,86 21.6,70 20.8,55 21.6,40 21,28.5" fill="none" stroke="#4b473c" stroke-opacity=".55" stroke-width=".9" stroke-linejoin="round"/>
+    <path d="M22,30 L21.2,60 L21.8,88" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <!-- display -->
+  <g id="display">
+    <rect x="25" y="32" width="25" height="15.5" rx="2.4" fill="url(#glass-gradient)" stroke="#5b5747" stroke-width=".9"/>
+    <path d="M26.4,33.4 L38,33.4 L31,46.2 L26.4,46.2 Z" fill="url(#sheen-gradient)"/>
+    <use fill="none" stroke="#e8e4d2" stroke-opacity=".16" stroke-width="4.2" stroke-linecap="round" xlink:href="#display-path"/>
+    <use fill="none" stroke="#efebd9" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" xlink:href="#display-path"/>
+  </g>
+  <!-- dial -->
+  <g id="dial">
+    <path d="M27.78,76.5 L25.36,77.9" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M27.28,75.9 L24.86,77.3" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M26.38,68.55 L23.62,68.06" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M25.88,67.95 L23.12,67.46" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M30.42,61.56 L28.62,59.42" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M29.92,60.96 L28.12,58.82" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M38,58.8 L38,56" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M37.5,58.2 L37.5,55.4" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M45.58,61.56 L47.38,59.42" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M45.08,60.96 L46.88,58.82" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M49.62,68.55 L52.38,68.06" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M49.12,67.95 L51.88,67.46" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M48.22,76.5 L50.64,77.9" stroke="#fff" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M47.72,75.9 L50.14,77.3" stroke="#4b473c" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="38.4" cy="71.3" r="8.6" fill="#2f2c23" fill-opacity=".4"/>
+    <circle cx="37.5" cy="70" r="8.6" fill="url(#knob-gradient)" stroke="#5b5747" stroke-width=".8"/>
+    <path d="M38.27,69.08 L41.49,65.25" stroke="#fff" stroke-opacity=".5" stroke-width="2.3" stroke-linecap="round" transform="translate(.5 .6)"/>
+    <path d="M38.27,69.08 L41.49,65.25" stroke="#3b372c" stroke-width="2.1" stroke-linecap="round"/>
+  </g>
+  <!-- cables -->
+  <g id="cables">
+    <use fill="none" stroke="#cfd8e0" stroke-opacity=".45" stroke-width="4.3" transform="translate(.45 .5)" xlink:href="#cable-black-path"/>
+    <use fill="none" stroke="#1b1b1b" stroke-width="3.1" stroke-linecap="butt" xlink:href="#cable-black-path"/>
+    <use fill="none" stroke="#fff" stroke-opacity="0.32" stroke-width="1.1" transform="translate(-.55 -.45)" xlink:href="#cable-black-path"/>
+    <use fill="none" stroke="#b00000" stroke-width="3.1" stroke-linecap="butt" xlink:href="#cable-red-path"/>
+    <use fill="none" stroke="#ffaaaa" stroke-opacity="0.5" stroke-width="1.1" transform="translate(-.55 -.45)" xlink:href="#cable-red-path"/>
+    <rect x="53.4" y="75.7" width="5.2" height="5" rx="1.2" fill="#1d1d1d"/>
+    <rect x="54" y="76.2" width="4" height="1.2" rx=".6" fill="#fff" fill-opacity=".25"/>
+    <rect x="53.4" y="82.5" width="5.2" height="5" rx="1.2" fill="#1d1d1d"/>
+    <rect x="54" y="83" width="4" height="1.2" rx=".6" fill="#fff" fill-opacity=".25"/>
+  </g>
+  <!-- probes -->
+  <g id="probes">
+    <g id="probe-black" transform="translate(63.8 48.5)">
+      <g id="probe-black-rim" fill="#cfd8e0" fill-opacity=".4" stroke="#cfd8e0" stroke-opacity=".4" stroke-width=".9" stroke-linejoin="round" transform="translate(.55 .65)">
+        <path d="M1.89,0 L3,-4.2"/>
+        <use xlink:href="#probe-handle-path"/>
+        <path d="M-4.3,-20.9 h8.6 v-1.9 h-8.6 Z"/>
+        <path d="M-1.8,-22.8 h3.6 v-3 h-3.6 Z"/>
+      </g>
+      <path id="probe-black-boot" d="M-1.89,0 L1.89,0 L3,-4.2 L-3,-4.2 Z" fill="#202020"/>
+      <path d="M-1.89,0 L1.89,0 L3,-4.2 L-3,-4.2 Z" fill="url(#cylinder-shade)"/>
+      <use id="probe-black-handle" fill="#202020" xlink:href="#probe-handle-path"/>
+      <use fill="url(#cylinder-shade)" xlink:href="#probe-handle-path"/>
+      <rect x="-2.16" y="-18.62" width="0.96" height="8.5" rx="0.48" fill="#fff" fill-opacity=".38"/>
+      <path id="probe-black-guard" d="M-4.3,-20.9 h8.6 v-1.9 h-8.6 Z" fill="#202020"/>
+      <path d="M-4.3,-20.9 h8.6 v-1.9 h-8.6 Z" fill="url(#cylinder-shade)"/>
+      <path id="probe-black-sleeve" d="M-1.8,-22.8 h3.6 v-3 h-3.6 Z" fill="#202020"/>
+      <path d="M-1.8,-22.8 h3.6 v-3 h-3.6 Z" fill="url(#cylinder-shade)"/>
+      <use fill="url(#metal-gradient)" xlink:href="#probe-tip-path"/>
+    </g>
+    <g id="probe-red" transform="translate(71.4 52.5)">
+      <path id="probe-red-boot" d="M-1.89,0 L1.89,0 L3,-4.2 L-3,-4.2 Z" fill="#b00000"/>
+      <path d="M-1.89,0 L1.89,0 L3,-4.2 L-3,-4.2 Z" fill="url(#cylinder-shade)"/>
+      <use id="probe-red-handle" fill="#b00000" xlink:href="#probe-handle-path"/>
+      <use fill="url(#cylinder-shade)" xlink:href="#probe-handle-path"/>
+      <rect x="-2.16" y="-18.62" width="0.96" height="8.5" rx="0.48" fill="#fff" fill-opacity=".38"/>
+      <path id="probe-red-guard" d="M-4.3,-20.9 h8.6 v-1.9 h-8.6 Z" fill="#b00000"/>
+      <path d="M-4.3,-20.9 h8.6 v-1.9 h-8.6 Z" fill="url(#cylinder-shade)"/>
+      <path id="probe-red-sleeve" d="M-1.8,-22.8 h3.6 v-3 h-3.6 Z" fill="#b00000"/>
+      <path d="M-1.8,-22.8 h3.6 v-3 h-3.6 Z" fill="url(#cylinder-shade)"/>
+      <use fill="url(#metal-gradient)" xlink:href="#probe-tip-path"/>
+    </g>
+  </g>
+</svg>

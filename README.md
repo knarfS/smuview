@@ -128,10 +128,14 @@ SmuView is under active development. Current roadmap items include oscilloscope 
 
 SmuView is licensed under the **GNU General Public License, version 3 or later (GPLv3+)**. Some individual source files are licensed under GPLv2+ or GPLv3+ specifically, but the project as a whole is distributed under GPLv3+ terms. See [`COPYING`](COPYING) for the full license text and individual source files for their respective copyright holders.
 
+The SmuView logo and application icons are licensed under [**CC BY-SA 4.0**](https://creativecommons.org/licenses/by-sa/4.0/). The logo design is based on the [sigrok logo](https://sigrok.org/wiki/Logo) by Benjamin "wooz" Bois ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)).
+
 Bundled assets have their own licenses:
 
 - [pybind11](https://github.com/pybind/pybind11) (BSD-style license)
 - [QCodeEditor](https://github.com/knarfS/QCodeEditor) (MIT License)
 - [QtFindReplaceDialog](https://github.com/knarfS/QtFindReplaceDialog) (LGPLv2.1 license)
-- Icons: [Oxygen Icon Theme](https://invent.kde.org/frameworks/oxygen-icons) (LGPLv3 license);
+- Icons:
+  - [sigrok Logo](https://sigrok.org/wiki/Logo) (CC BY-SA 3.0)
+  - [Oxygen Icon Theme](https://invent.kde.org/frameworks/oxygen-icons) (LGPLv3 license);
 - Font: [DejaVu Sans Mono](https://github.com/dejavu-fonts/dejavu-fonts) (Public Domain / Bitstream Vera Fonts / Arev Fonts copyright)

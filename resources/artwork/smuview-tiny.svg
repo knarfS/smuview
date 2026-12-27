@@ -1,0 +1,78 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <title>SmuView Logo (Tiny)</title>
+  <desc>Tiny variant, designed for the 16 px grid (also used up to 24 px)</desc>
+  <!--!
+    This file is part of the SmuView project.
+    Copyright (C) 2026 Frank Stettner, SPDX-License-Identifier: CC-BY-SA-4.0
+    Logo design based on the sigrok logo by Benjamin "wooz" Bois (CC BY-SA 3.0),
+    https://sigrok.org/wiki/Logo
+  -->
+  <metadata>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+      <cc:Work rdf:about="">
+        <dc:title>SmuView Logo (Tiny)</dc:title>
+        <dc:creator>Frank Stettner</dc:creator>
+        <dc:source>https://sigrok.org/wiki/Logo</dc:source>
+        <dc:description>Logo design based on the sigrok logo by Benjamin "wooz" Bois, CC BY-SA 3.0</dc:description>
+        <cc:license rdf:resource="https://creativecommons.org/licenses/by-sa/4.0/"/>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs>
+    <linearGradient id="rock-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9c5b3"/>
+      <stop offset=".45" stop-color="#aaa590"/>
+      <stop offset="1" stop-color="#85816c"/>
+    </linearGradient>
+    <linearGradient id="rock-top-gradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d6d2c3"/>
+      <stop offset="1" stop-color="#bdb9a7"/>
+    </linearGradient>
+    <radialGradient id="knob-gradient" cx=".38" cy=".32" r=".85">
+      <stop offset="0" stop-color="#e2decf"/>
+      <stop offset=".55" stop-color="#aaa590"/>
+      <stop offset="1" stop-color="#7a7661"/>
+    </radialGradient>
+    <linearGradient id="cylinder-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".5"/>
+      <stop offset=".18" stop-color="#000" stop-opacity=".1"/>
+      <stop offset=".32" stop-color="#fff" stop-opacity=".3"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".85" stop-color="#000" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <!-- stone: 8 x 13 px, rows 2..14 -->
+  <g id="stone">
+    <rect x="2" y="2" width="8" height="13" rx="1" fill="url(#rock-gradient)"/>
+    <path d="M2,4 V3 A1,1 0 0 1 3,2 H9 A1,1 0 0 1 10,3 V4 Z" fill="url(#rock-top-gradient)"/>
+    <rect x="2.5" y="2.5" width="7" height="12" rx=".6" fill="none" stroke="#4b473c" stroke-opacity=".55" stroke-width="1"/>
+  </g>
+  <!-- display: 6 x 4 px -->
+  <g id="display">
+    <rect x="3" y="4" width="6" height="4" rx=".5" fill="#1d1c17"/>
+    <path d="M3,6 C3.8,4.2 5.2,4.2 6,6 S8.2,7.8 9,6" fill="none" stroke="#efebd9" stroke-width="1"/>
+  </g>
+  <!-- dial: 4 px diameter on pixel edges (outer edge at r = 2) -->
+  <g id="dial">
+    <circle cx="6" cy="11" r="1.75" fill="url(#knob-gradient)" stroke="#5b5747" stroke-width=".5"/>
+    <path d="M6,11 L7,10" stroke="#3b372c" stroke-width=".8" stroke-linecap="round"/>
+  </g>
+  <!-- cables: 1 px wide, centred on pixel centres -->
+  <g id="cables">
+    <path d="M10,10.5 H12 A0.5,0.5 0 0 0 12.5,10 V8" fill="none" stroke="#cfd8e0" stroke-opacity=".4" stroke-width="1" transform="translate(0 .5)"/>
+    <path d="M10,10.5 H12 A0.5,0.5 0 0 0 12.5,10 V7" fill="none" stroke="#1b1b1b" stroke-width="1"/>
+    <path d="M10,12.5 H14 A0.5,0.5 0 0 0 14.5,12 V11" fill="none" stroke="#b00000" stroke-width="1"/>
+  </g>
+  <!-- probes: 3 px handles, 1 px tips -->
+  <g id="probes">
+    <rect x="13.5" y="3.5" width="1" height="2" fill="#cfd8e0" fill-opacity=".4"/>
+    <rect x="11" y="3" width="3" height="4" fill="#202020"/>
+    <rect x="11" y="3" width="3" height="4" fill="url(#cylinder-shade)"/>
+    <rect x="12" y="1" width="1" height="2" fill="#b4bcc2"/>
+    <rect x="13" y="7" width="3" height="4" fill="#b00000"/>
+    <rect x="13" y="7" width="3" height="4" fill="url(#cylinder-shade)"/>
+    <rect x="14" y="5" width="1" height="2" fill="#b4bcc2"/>
+  </g>
+</svg>
